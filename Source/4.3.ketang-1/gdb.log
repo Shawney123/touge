@@ -14,32 +14,71 @@ For help, type "help".
 Type "apropos word" to search for commands related to "word"...
 Reading symbols from tools/system...done.
 0x0000fff0 in sys_pipe (fildes=0x0 <startup_32>) at pipe.c:93
-93            current->filp[fd[0]]=NULL;
+93			current->filp[fd[0]]=NULL;
 Breakpoint 1 at 0x67a7: file init/main.c, line 112.
 
 Breakpoint 1, main () at init/main.c:112
-112    {            /* The startup routine assumes (well, ...) this */
+112	{			/* The startup routine assumes (well, ...) this */
 1: current->pid = 0
+(gdb) cp /data/workspace/myshixun/exp1/1.tgz ~/os/
+(gdb) cd ~/os/linux-0.11-lab/
+Working directory /home/headless/os/linux-0.11-lab.
+(gdb) tar -zxvf ../1.tgz
+(gdb) rm -rf cur
+(gdb) ln -s 1 cur
+(gdb) cd 1/linux
+Working directory /home/headless/os/linux-0.11-lab/1/linux.
+(gdb) make
+(cd kernel; make)
+make[1]: Entering directory '/home/headless/os/linux-0.11-lab/1/linux/kernel'
+make[1]: 'kernel.o' is up to date.
+make[1]: Leaving directory '/home/headless/os/linux-0.11-lab/1/linux/kernel'
+(cd mm; make)
+make[1]: Entering directory '/home/headless/os/linux-0.11-lab/1/linux/mm'
+make[1]: Nothing to be done for 'all'.
+make[1]: Leaving directory '/home/headless/os/linux-0.11-lab/1/linux/mm'
+(cd fs; make)
+make[1]: Entering directory '/home/headless/os/linux-0.11-lab/1/linux/fs'
+make[1]: 'fs.o' is up to date.
+make[1]: Leaving directory '/home/headless/os/linux-0.11-lab/1/linux/fs'
+(cd kernel/blk_drv; make)
+make[1]: Entering directory '/home/headless/os/linux-0.11-lab/1/linux/kernel/blk_drv'
+make[1]: 'blk_drv.a' is up to date.
+make[1]: Leaving directory '/home/headless/os/linux-0.11-lab/1/linux/kernel/blk_drv'
+(cd kernel/chr_drv; make)
+make[1]: Entering directory '/home/headless/os/linux-0.11-lab/1/linux/kernel/chr_drv'
+make[1]: 'chr_drv.a' is up to date.
+make[1]: Leaving directory '/home/headless/os/linux-0.11-lab/1/linux/kernel/chr_drv'
+(cd kernel/math; make)
+make[1]: Entering directory '/home/headless/os/linux-0.11-lab/1/linux/kernel/math'
+make[1]: 'math.a' is up to date.
+make[1]: Leaving directory '/home/headless/os/linux-0.11-lab/1/linux/kernel/math'
+(cd lib; make)
+make[1]: Entering directory '/home/headless/os/linux-0.11-lab/1/linux/lib'
+make[1]: 'lib.a' is up to date.
+make[1]: Leaving directory '/home/headless/os/linux-0.11-lab/1/linux/lib'
+(gdb) cd ../..
+Working directory /home/headless/os/linux-0.11-lab.
 (gdb) b 145
 Breakpoint 2 at 0x68e8: file init/main.c, line 145.
 (gdb) c
 Continuing.
 
 Breakpoint 2, main () at init/main.c:145
-145        move_to_user_mode();
+145		move_to_user_mode();
 1: current->pid = 0
 (gdb) n
-147        if (!fork()) {        /* we count on this going ok */
+147		if (!fork()) {		/* we count on this going ok */
 1: current->pid = 0
 (gdb)  
-164            task0();    /* wyj */
+164			task0();	/* wyj */
 1: current->pid = 0
 (gdb) x/5i $eip
-=> 0x69a2 <main+507>:    call   0x7963 <task0>
-   0x69a7 <main+512>:    mov    $0x1d,%eax
-   0x69ac <main+517>:    int    $0x80
-   0x69ae <main+519>:    mov    %eax,-0x14(%ebp)
-   0x69b1 <main+522>:    cmpl   $0x0,-0x14(%ebp)
+=> 0x69a2 <main+507>:	call   0x7963 <task0>
+   0x69a7 <main+512>:	mov    $0x1d,%eax
+   0x69ac <main+517>:	int    $0x80
+   0x69ae <main+519>:	mov    %eax,-0x14(%ebp)
+   0x69b1 <main+522>:	cmpl   $0x0,-0x14(%ebp)
 (gdb)  
 (gdb) p &current
 $1 = (struct task_struct **) 0x1fa20 <current>
@@ -48,6 +87,6 @@ $2 = (struct task_struct *) 0x1ea20 <init_task>
 (gdb) quit
 A debugging session is active.
 
-    Inferior 1 [Remote target] will be killed.
+	Inferior 1 [Remote target] will be killed.
 
 Quit anyway? (y or n) y

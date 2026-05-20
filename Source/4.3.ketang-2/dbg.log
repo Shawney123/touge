@@ -1,0 +1,104 @@
+========================================================================
+                       Bochs x86 Emulator 2.6.9
+               Built from SVN snapshot on April 9, 2017
+                  Compiled on Aug 21 2020 at 09:28:41
+========================================================================
+Next at t=0
+(0) [0x0000fffffff0] f000:fff0 (unk. ctxt): jmpf 0xf000:e05b          ; ea5be000f0
+<bochs:1> <bochs:2> (0) Breakpoint 1, 0x04006988 in ?? ()
+Next at t=116514057
+(0) [0x000000006988] 000f:00006988 (unk. ctxt): mov dword ptr ds:0x0002282c, eax ; a32c280200
+<bochs:3> CR0=0x8000001b: PG cd nw ac wp ne ET TS em MP PE
+CR2=page fault laddr=0x040257cc
+CR3=0x000000000000
+    PCD=page-level cache disable=0
+    PWT=page-level write-through=0
+CR4=0x00000000: pke smap smep osxsave pcid fsgsbase smx vmx osxmmexcpt umip osfxsr pce pge mce pae pse de tsd pvi vme
+EFER=0x00000000: ffxsr nxe lma lme sce
+<bochs:4> [bochs]:
+0x00000040 <bogus+       0>:	0x00ffe027
+<bochs:5> [bochs]:
+0x00ffe088 <bogus+       0>:	0x00022065
+<bochs:6> Next at t=116514058
+(0) [0x00000000b1a0] 0008:0000b1a0 (unk. ctxt): xchg dword ptr ss:[esp], eax ; 870424
+<bochs:7> CR0=0x8000001b: PG cd nw ac wp ne ET TS em MP PE
+CR2=page fault laddr=0x0402282c
+CR3=0x000000000000
+    PCD=page-level cache disable=0
+    PWT=page-level write-through=0
+CR4=0x00000000: pke smap smep osxsave pcid fsgsbase smx vmx osxmmexcpt umip osfxsr pce pge mce pae pse de tsd pvi vme
+EFER=0x00000000: ffxsr nxe lma lme sce
+<bochs:8> 0000b1a0: (                    ): xchg dword ptr ss:[esp], eax ; 870424
+0000b1a3: (                    ): push ecx                  ; 51
+0000b1a4: (                    ): push edx                  ; 52
+0000b1a5: (                    ): push ds                   ; 1e
+0000b1a6: (                    ): push es                   ; 06
+0000b1a7: (                    ): push fs                   ; 0fa0
+0000b1a9: (                    ): mov edx, 0x00000010       ; ba10000000
+0000b1ae: (                    ): mov ds, dx                ; 8eda
+0000b1b0: (                    ): mov es, dx                ; 8ec2
+0000b1b2: (                    ): mov fs, dx                ; 8ee2
+0000b1b4: (                    ): mov edx, cr2              ; 0f20d2
+0000b1b7: (                    ): push edx                  ; 52
+0000b1b8: (                    ): push eax                  ; 50
+0000b1b9: (                    ): test eax, 0x00000001      ; a901000000
+0000b1be: (                    ): jnz .+7                   ; 7507
+0000b1c0: (                    ): call .-769                ; e8fffcffff
+0000b1c5: (                    ): jmp .+5                   ; eb05
+0000b1c7: (                    ): call .-1584               ; e8d0f9ffff
+0000b1cc: (                    ): add esp, 0x00000008       ; 83c408
+0000b1cf: (                    ): pop fs                    ; 0fa1
+0000b1d1: (                    ): pop es                    ; 07
+0000b1d2: (                    ): pop ds                    ; 1f
+0000b1d3: (                    ): pop edx                   ; 5a
+0000b1d4: (                    ): pop ecx                   ; 59
+0000b1d5: (                    ): pop eax                   ; 58
+0000b1d6: (                    ): iret                      ; cf
+0000b1d7: (                    ): sub esp, 0x00000010       ; 83ec10
+0000b1da: (                    ): mov eax, dword ptr ss:[esp+20] ; 8b442414
+0000b1de: (                    ): mov eax, dword ptr fs:[eax] ; 648b00
+0000b1e1: (                    ): mov dword ptr ss:[esp+12], eax ; 8944240c
+0000b1e5: (                    ): mov eax, dword ptr ss:[esp+12] ; 8b44240c
+0000b1e9: (                    ): add esp, 0x00000010       ; 83c410
+0000b1ec: (                    ): ret                       ; c3
+0000b1ed: (                    ): mov eax, 0xffffffda       ; b8daffffff
+0000b1f2: (                    ): ret                       ; c3
+0000b1f3: (                    ): sub esp, 0x0000001c       ; 83ec1c
+0000b1f6: (                    ): sub esp, 0x0000000c       ; 83ec0c
+0000b1f9: (                    ): push dword ptr ss:[esp+44] ; ff74242c
+0000b1fd: (                    ): call .+22488              ; e8d8570000
+0000b202: (                    ): add esp, 0x00000010       ; 83c410
+0000b205: (                    ): mov dword ptr ss:[esp+4], eax ; 89442404
+0000b209: (                    ): cmp dword ptr ss:[esp+4], 0x00000000 ; 837c240400
+0000b20e: (                    ): jnz .+10                  ; 750a
+0000b210: (                    ): mov eax, 0xfffffffe       ; b8feffffff
+0000b215: (                    ): jmp .+146                 ; e992000000
+0000b21a: (                    ): cmp dword ptr ss:[esp+36], 0x00000000 ; 837c242400
+0000b21f: (                    ): jz .+45                   ; 742d
+0000b221: (                    ): mov eax, dword ptr ss:[esp+36] ; 8b442424
+0000b225: (                    ): sub esp, 0x0000000c       ; 83ec0c
+0000b228: (                    ): push eax                  ; 50
+<bochs:9> <bochs:10> (0) Breakpoint 2, 0x0000b1d6 in ?? ()
+Next at t=116516203
+(0) [0x00000000b1d6] 0008:0000b1d6 (unk. ctxt): iret                      ; cf
+<bochs:11> eax: 0x00000002 2
+ecx: 0x00000000 0
+edx: 0x0000000e 14
+ebx: 0x0000000e 14
+esp: 0x00ffffec 16777196
+ebp: 0x000257e8 153576
+esi: 0x000e0000 917504
+edi: 0x00000ffc 4092
+eip: 0x0000b1d6
+eflags 0x00000216: id vip vif ac vm rf nt IOPL=0 of df IF tf sf zf AF PF cf
+<bochs:12> [bochs]:
+0x00ffe088 <bogus+       0>:	0x00ffc007
+<bochs:13> Next at t=116516204
+(0) [0x000000006988] 000f:00006988 (unk. ctxt): mov dword ptr ds:0x0002282c, eax ; a32c280200
+<bochs:14> Next at t=116516205
+(0) [0x00000000698d] 000f:0000698d (unk. ctxt): mov dword ptr ss:[ebp-24], 0x00000001 ; c745e801000000
+<bochs:15> [bochs]:
+0x00ffc82c <bogus+       0>:	0x00000002
+<bochs:16> [bochs]:
+0x0002282c <bogus+       0>:	0x00000001
+<bochs:17> 
